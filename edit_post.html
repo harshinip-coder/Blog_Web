@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Post
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Edit Blog Post</h1>
+
+    <form method="POST">
+
+        <div>
+            <label for="title"><strong>Title</strong></label><br><br>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                value="{{ post.title }}"
+                style="width:100%; padding:10px;"
+                required
+            >
+        </div>
+
+        <br>
+
+        <div>
+            <label for="content"><strong>Content</strong></label><br><br>
+            <textarea
+                id="content"
+                name="content"
+                rows="12"
+                style="width:100%; padding:10px;"
+                required
+            >{{ post.content }}</textarea>
+        </div>
+
+        <br>
+
+        <button type="submit">
+            Update Post
+        </button>
+
+        <a href="{{ url_for('posts.view_post', post_id=post.id) }}">
+            <button type="button">
+                Cancel
+            </button>
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

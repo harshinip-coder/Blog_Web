@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}
+Create Post
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Create a New Blog Post</h1>
+
+    <form method="POST">
+
+        <div>
+            <label for="title"><strong>Title</strong></label><br><br>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="Enter post title"
+                style="width:100%; padding:10px;"
+                required
+            >
+        </div>
+
+        <br>
+
+        <div>
+            <label for="content"><strong>Content</strong></label><br><br>
+            <textarea
+                id="content"
+                name="content"
+                rows="12"
+                placeholder="Write your blog here..."
+                style="width:100%; padding:10px;"
+                required
+            ></textarea>
+        </div>
+
+        <br>
+
+        <button type="submit">
+            Publish Post
+        </button>
+
+        <a href="{{ url_for('posts.dashboard') }}">
+            <button type="button">
+                Cancel
+            </button>
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

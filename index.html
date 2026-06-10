@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home - Blog Platform
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Welcome to Blog Platform</h1>
+
+    <p>
+        Create blog posts, share your ideas, and interact with others through comments.
+    </p>
+
+    {% if current_user.is_authenticated %}
+
+        <h3>Hello, {{ current_user.username }} 👋</h3>
+
+        <p>You are logged in.</p>
+
+        <a href="{{ url_for('posts.dashboard') }}">
+            <button>Go to Dashboard</button>
+        </a>
+
+        <a href="{{ url_for('posts.create_post') }}">
+            <button>Create New Post</button>
+        </a>
+
+    {% else %}
+
+        <p>Please login or register to start blogging.</p>
+
+        <a href="{{ url_for('auth.login') }}">
+            <button>Login</button>
+        </a>
+
+        <a href="{{ url_for('auth.register') }}">
+            <button>Register</button>
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

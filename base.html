@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Blog Platform{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <h2>
+                <a href="{{ url_for('auth.home') }}" style="text-decoration:none;color:black;">
+                    Blog Platform
+                </a>
+            </h2>
+
+            <ul style="list-style:none;display:flex;gap:15px;">
+                {% if current_user.is_authenticated %}
+                    <li>
+                        <a href="{{ url_for('posts.dashboard') }}">Dashboard</a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('posts.create_post') }}">Create Post</a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('auth.logout') }}">Logout</a>
+                    </li>
+                {% else %}
+                    <li>
+                        <a href="{{ url_for('auth.login') }}">Login</a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('auth.register') }}">Register</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+        <hr>
+    </header>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div style="padding:10px;margin:10px;background:#e8f5e9;border:1px solid #4CAF50;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <main style="padding:20px;">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
